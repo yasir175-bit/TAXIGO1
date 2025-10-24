@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | TaxiGo - Modern Travel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .about-header {
+            text-align: center;
+            padding: 40px 0;
+            background-color: var(--color-grey);
+            border-radius: var(--border-radius-l);
+            margin-top: 10px;
+        }
+
+        .about-header h1 {
+            color: var(--color-yellow);
+            font-size: 3em;
+            margin-bottom: 10px;
+        }
+
+        .about-header p {
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--color-text);
+        }
+
+        .info-block {
+            padding: 30px;
+            background-color: var(--color-grey);
+            border-radius: var(--border-radius-l);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .info-block.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .info-text {
+            flex: 1;
+        }
+
+        .info-text h3 {
+            color: var(--color-yellow);
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .info-icon {
+            font-size: 4em;
+            color: var(--color-yellow);
+            min-width: 100px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .info-block,
+            .info-block.reverse {
+                flex-direction: column;
+                text-align: center;
+            }
+            .info-icon {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">TaxiGo</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html" class="active">About Us</a></li>
+                    <li><a href="login.html" class="btn">Login</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="about-header">
+            <h1>About **TaxiGo**</h1>
+            <p>TaxiGo is a modern taxi booking platform designed to make travel easier, safer, and more affordable. With live tracking, fair pricing, and secure payments, it connects passengers and drivers seamlessly.</p>
+        </section>
+
+        ---
+
+        <section id="mission">
+            <h2>Our Mission</h2>
+            <div class="info-block">
+                <div class="info-icon"><i class="fas fa-bullseye"></i></div>
+                <div class="info-text">
+                    <h3>Making Urban Travel Effortless</h3>
+                    <p>Our mission is to revolutionize urban transportation by providing an on-demand, reliable, and comfortable riding experience for everyone, everywhere. We aim to reduce waiting times and offer transparent pricing.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="vision">
+            <h2>Our Vision</h2>
+            <div class="info-block reverse">
+                <div class="info-icon"><i class="fas fa-city"></i></div>
+                <div class="info-text">
+                    <h3>The Future of Mobility</h3>
+                    <p>To be the world's leading mobility platform, powering smart cities with eco-friendly and innovative transportation solutions that seamlessly integrate into daily life.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-choose-us">
+            <h2>Why Choose Us?</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Safety First</h3>
+                    <p>Vetted drivers, 24/7 support, and in-app safety features ensure every ride is secure.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-lira-sign"></i></div>
+                    <h3>Fair Pricing</h3>
+                    <p>Transparent and competitive fares with no hidden costs. Know your price before you ride.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-smile"></i></div>
+                    <h3>Customer Focus</h3>
+                    <p>A dedicated support team ready to assist you for a smooth and enjoyable journey.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 TaxiGo. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

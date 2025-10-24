@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | TaxiGo - Book Your Ride Instantly</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Hero Section Specific Style */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1544620347-c4fd4a8d462c?fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 85vh; /* Slightly taller */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-radius: var(--border-radius-l);
+            margin-top: 10px;
+            position: relative; /* For animations */
+            overflow: hidden; /* Ensure content stays within bounds */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.8em; /* Slightly larger */
+            color: var(--color-light);
+            margin-bottom: 25px; /* More space */
+            font-weight: 700;
+            opacity: 0; /* Start hidden for animation */
+            animation: fadeInText 1s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+        
+        .hero-content .btn {
+            padding: 15px 40px; /* Larger button */
+            font-size: 1.2em;
+            opacity: 0; /* Start hidden for animation */
+            animation: fadeInButton 1s ease-out forwards;
+            animation-delay: 1s;
+        }
+
+        /* Hero Text Animation */
+        @keyframes fadeInText {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Button Animation */
+        @keyframes fadeInButton {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Background patterns/elements for fun */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--color-yellow) 10%, transparent 10%);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            animation: rotateBackground 20s linear infinite;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, var(--color-yellow) 10%, transparent 10%);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            animation: rotateBackground 20s reverse linear infinite;
+        }
+
+        @keyframes rotateBackground {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* How It Works Section */
+        .how-it-works-step {
+            display: flex;
+            flex-direction: column; /* Stack for better visuals */
+            align-items: center;
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background-color: var(--color-grey);
+            border-radius: var(--border-radius-l); /* More rounded */
+            box-shadow: var(--shadow-soft);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            flex: 1 1 280px;
+        }
+        .how-it-works-step:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+        }
+
+        .step-icon { /* New element for specific step icons */
+            font-size: 3.5em; /* Larger icons */
+            color: var(--color-yellow);
+            margin-bottom: 15px;
+            animation: bounceIn 0.8s ease-out; /* Add entry animation */
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+        .how-it-works-step h3 {
+            color: var(--color-light);
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+        .how-it-works-step p {
+            color: var(--color-text);
+        }
+
+        /* Testimonials */
+        .testimonial {
+            background-color: var(--color-grey);
+            padding: 30px;
+            border-radius: var(--border-radius-l);
+            box-shadow: var(--shadow-soft);
+            text-align: left;
+            flex: 1 1 300px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .testimonial:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .testimonial .quote-icon {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2.5em;
+            color: var(--color-yellow);
+            opacity: 0.2;
+        }
+
+        .testimonial .stars {
+            color: var(--color-yellow);
+            margin-bottom: 10px;
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .testimonial footer {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            border-top: 1px solid #333;
+            padding-top: 15px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--color-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            color: var(--color-darker);
+            margin-right: 15px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--color-light);
+        }
+
+        /* New Section: Why Ride with TaxiGo? */
+        .why-ride {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1517404215739-9972b8147211?fit=crop&w=1920&q=80') no-repeat center center/cover;
+            padding: 80px 0;
+            color: var(--color-light);
+            text-align: center;
+            border-radius: var(--border-radius-l);
+            margin-bottom: 40px;
+        }
+        .why-ride h2 {
+            color: var(--color-yellow);
+            margin-bottom: 20px;
+        }
+        .why-ride p {
+            font-size: 1.3em;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* Override card grid gap for specific sections if needed */
+        #features .card-grid {
+            gap: 40px; /* More space between feature cards */
+        }
+        #how-it-works .card-grid {
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+            .hero-content .btn {
+                font-size: 1em;
+                padding: 12px 30px;
+            }
+            .how-it-works-step {
+                padding: 20px;
+            }
+            .step-icon {
+                font-size: 3em;
+            }
+            .testimonial p {
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">TaxiGo</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="login.html" class="btn">Login</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Book Your Ride Instantly with **TaxiGo**</h1>
+                <a href="services.html" class="btn btn-primary">Book Now</a>
+            </div>
+        </section>
+
+        ---
+
+        <section id="features">
+            <h2>Why Choose Us?</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Quick Booking</h3>
+                    <p>Hassle-free, one-tap booking for the fastest rides available 24/7.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-map-marked-alt"></i></div>
+                    <h3>Live GPS Tracking</h3>
+                    <p>Track your driver's location and estimated arrival time in real-time.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-credit-card"></i></div>
+                    <h3>Secure Payments</h3>
+                    <p>Multiple secure payment options, including digital wallets and credit cards.</p>
+                </div>
+            </div>
+        </section>
+
+        ---
+
+        <section id="how-it-works">
+            <h2>How It Works</h2>
+            <div class="card-grid">
+                <div class="how-it-works-step">
+                    <div class="step-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>1. Choose Your Destination</h3>
+                    <p>Enter your pickup and drop-off points in the app with ease.</p>
+                </div>
+                <div class="how-it-works-step">
+                    <div class="step-icon"><i class="fas fa-car"></i></div>
+                    <h3>2. Select a Ride Option</h3>
+                    <p>Pick from Standard, Premium, or Outstation based on your need.</p>
+                </div>
+                <div class="how-it-works-step">
+                    <div class="step-icon"><i class="fas fa-route"></i></div>
+                    <h3>3. Confirm and Track Driver</h3>
+                    <p>Confirm the booking, view driver details, and track your ride instantly.</p>
+                </div>
+            </div>
+        </section>
+
+        ---
+
+        <section class="why-ride">
+            <div class="container">
+                <h2>Why Ride with **TaxiGo**?</h2>
+                <p>Experience the ultimate convenience and comfort. With TaxiGo, you get more than just a ride – you get a seamless journey from start to finish. Fast, safe, and always on time!</p>
+                <a href="services.html" class="btn">Explore Our Services</a>
+            </div>
+        </section>
+
+        ---
+
+        <section id="testimonials">
+            <h2>What Our Customers Say</h2>
+            <div class="card-grid">
+                <div class="testimonial">
+                    <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"The quickest taxi service I've ever used. The app is intuitive and the drivers are always courteous. Five stars!"</p>
+                    <footer>
+                        <div class="testimonial-avatar">A</div>
+                        <span class="testimonial-author">Alex M.</span>
+                    </footer>
+                </div>
+                <div class="testimonial">
+                    <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p>"Great experience with a Premium ride. Very comfortable and the live tracking was spot on. Highly recommended."</p>
+                    <footer>
+                        <div class="testimonial-avatar">B</div>
+                        <span class="testimonial-author">Ben C.</span>
+                    </footer>
+                </div>
+                <div class="testimonial">
+                    <div class="quote-icon"><i class="fas fa-quote-right"></i></div>
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p>"Used for an outstation trip, the process was seamless and the fixed price was very fair. Will use again."</p>
+                    <footer>
+                        <div class="testimonial-avatar">C</div>
+                        <span class="testimonial-author">Clara P.</span>
+                    </footer>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 TaxiGo. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
